@@ -1,0 +1,17 @@
+/* ===== Sección: Contacto (formulario) ===== */
+/* Contacto */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.info{display:grid;gap:14px}
+.info .card{display:flex;gap:16px;align-items:center;padding:18px 20px}
+.info b{display:block;font-size:14px}
+.info span{font-size:14px;color:var(--muted)}
+form.card{padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #7fb069;outline-offset:0;border-color:transparent}
+.ok{display:none;background:var(--pill);color:var(--pillink);border-radius:14px;padding:16px;font-size:14px;gap:10px}
+.ok.on{display:grid}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}

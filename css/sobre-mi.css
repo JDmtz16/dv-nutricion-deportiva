@@ -1,0 +1,24 @@
+/* ===== Sección: Sobre mí ===== */
+/* Sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about .txt{display:grid;gap:16px;justify-items:start}
+.about h1 .role{display:block;color:var(--acc);font-size:.8em;margin-top:6px}
+.about .txt p{color:var(--muted);max-width:34em}
+.portrait{position:relative;aspect-ratio:1.1}
+.portrait::before{content:"";position:absolute;inset:-4% -4% 2% 0;background:var(--soft);border-radius:46% 54% 50% 50%/55% 45% 55% 45%}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50% 50% 46% 54%/50% 52% 48% 50%}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(32px,5vw,56px)}
+.grid4 .card{padding:22px;display:grid;gap:10px;align-content:start}
+.grid4 .card .t{display:flex;align-items:center;gap:10px}
+.grid4 .card .i{color:var(--acc)}
+.grid4 p{font-size:14px;color:var(--muted)}
+.strip{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px;margin-top:24px;background:var(--soft);border-radius:var(--r)}
+.strip p{flex:1 1 300px}
+.strip .ico{background:var(--card)}
+@media(max-width:900px){.about{grid-template-columns:1fr}.portrait{max-width:420px;width:90%;margin:0 auto;order:-1}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+/* Pulido */
+.grid4 .card .t .i{width:40px;height:40px;padding:8px;border-radius:12px;background:#EEF3E5}
+.strip{background:linear-gradient(120deg,#EEF3E5,#F4F2EE)}
+.portrait::after{content:"";position:absolute;right:2%;bottom:6%;width:90px;height:90px;background-image:radial-gradient(#2F6829 1.4px,transparent 1.6px);background-size:14px 14px;opacity:.25}
