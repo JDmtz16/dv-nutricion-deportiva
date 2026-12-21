@@ -1,40 +1,47 @@
 # DV Nutrición Deportiva
 
-Sitio web de una sola página (las secciones cambian con `#inicio`, `#sobre-mi`, `#servicios`, `#blog`, `#contacto`).
+Sitio web con una página por sección (`/`, `/sobre-mi`, `/servicios`, `/blog`, `/contacto`), una por artículo (`/blog/<id>`), aviso de privacidad y página de error.
+`build.js` arma cada página completa a partir de estos archivos y la deja en `dist/`, que es lo que publica Vercel.
 
-## Estructura
+## Dónde se cambia cada cosa
 
 ```
-index.html          Esqueleto: <head>, header, footer y un <section> vacío por sección
-secciones/          HTML de cada sección (se carga dentro de su <section>)
-  inicio.html  sobre-mi.html  servicios.html  blog.html  contacto.html
-css/
-  style.css         Estilos generales: variables y colores, botones, tarjetas, header, footer
-  inicio.css  sobre-mi.css  servicios.css  blog.css  contacto.css
-js/
-  config.js         Nombre, WhatsApp y correo (cámbialos aquí)
-  iconos.js         Íconos SVG y utilidades compartidas
-  inicio.js  sobre-mi.js  servicios.js  blog.js  contacto.js
-  router.js         Muestra la sección según el #hash de la URL
-  main.js           Carga las secciones y arranca el sitio
-img/                Imágenes
+datos/
+  config.js         Nombre, WhatsApp, correo, ciudad y dirección del sitio
+  paginas.js        Título y descripción de cada página para Google
+  servicios.js      Tarjetas de servicios
+  articulos.js      Artículos del blog
+  imagenes.js       Medidas de cada foto
+  iconos.js         Íconos SVG
+plantilla.html      <head>, header y footer comunes
+secciones/          Contenido de cada página y plantilla de los artículos
+css/                style.css (general), uno por sección y movil.css (al final)
+js/sitio.js         Menú, buscador del blog, formulario y animaciones
+img/  fuentes/      Fotos en WebP y tipografía
+build.js            Genera dist/, los datos estructurados, sitemap.xml y robots.txt
+index.html          Solo redirige la copia de GitHub Pages al sitio de Vercel
 ```
 
-El orden de los `<link>` y `<script>` en `index.html` importa: primero lo general y al final `main.js`.
+`{{clave}}` dentro de un HTML se reemplaza al generar el sitio. Si falta un dato, `build.js` se detiene con un error y no publica nada.
+
+## Tareas comunes
+
+- **Agregar un artículo:** copia un bloque en `datos/articulos.js` y cambia sus datos. Su página, la lista del blog y el sitemap se actualizan solos.
+- **Cambiar una foto:** guárdala en `img/` con el mismo nombre y medidas. Si tiene versión chica (`hero-640.webp`), cámbiala también.
+- **Usar un dominio propio:** cambia `url` en `datos/config.js` y las direcciones de `index.html`.
+
+## Pendientes
+
+Foto real de Daniel, correo, ciudad y domicilio, universidad y número de cédula. Busca `PENDIENTE` en el código para ver dónde va cada uno.
 
 ## Probar en tu computadora
 
-Las secciones se cargan con `fetch()`, que necesita un servidor. Abriendo `index.html` con doble clic no se ven.
-Usa la extensión **Live Server** de VS Code, o en la carpeta del proyecto: `python3 -m http.server` y abre http://localhost:8000.
-
-En Vercel y GitHub Pages funciona sin cambios.
+```
+node build.js
+npx serve dist
+```
 
 ## Publicación sin comentarios
 
-Los archivos del repositorio conservan sus comentarios para que el código sea fácil de mantener.
-Al publicar, Vercel ejecuta `node build.js` (ver `vercel.json`), que genera la carpeta `dist/` con una copia del sitio
-sin comentarios de HTML, CSS y JavaScript. Eso es lo que ven los visitantes.
-
-`dist/` no se sube al repositorio. Para generarla en tu computadora: `node build.js`.
-
-GitHub Pages publica la raíz del repositorio tal cual, así que ahí sí se ven los comentarios.
+Los archivos del repositorio conservan sus comentarios. `build.js` los quita de lo que ven los visitantes.
+`dist/` no se sube al repositorio. En JavaScript, escribe cada comentario en su propia línea.

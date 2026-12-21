@@ -1,0 +1,15 @@
+<!-- Plantilla de cada artículo del blog; los textos están en datos/articulos.js -->
+ <div class="wrap pad">
+  <article class="art">
+   <a class="link" href="/blog"><svg class="i" data-i="back"></svg> Volver al blog</a>
+   <span class="pill" style="justify-self:start">{{etiqueta}}</span>
+   <h1>{{titulo}}</h1>
+   <p class="firma">Por <a href="/sobre-mi">{{nombre}}</a>, licenciado en Nutrición · <time datetime="{{fechaISO}}">{{fecha}}</time></p>
+   {{foto}}
+   <div class="body">{{cuerpo}}</div>
+   <p class="aviso">Este artículo es informativo y no sustituye una consulta con un profesional de la salud.</p>
+   <h2>Sigue leyendo</h2>
+   <ul class="rel">{{relacionados}}</ul>
+   <div class="card cta-band" style="margin-top:8px"><div class="txt"><h2>¿Quieres un plan hecho para ti?</h2><p>Conoce el servicio de <a href="/servicios#{{servId}}">{{servNombre}}</a> o agenda tu consulta.</p></div><a class="btn wa" href="#" data-msg="Hola, leí el artículo &quot;{{titulo}}&quot; y me gustaría agendar una consulta."><svg class="i wa-i"></svg>Agenda tu cita</a></div>
+  </article>
+ </div>

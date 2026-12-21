@@ -1,4 +1,4 @@
-// ===== Íconos SVG (trazos de 24x24) y utilidades para dibujarlos =====
+// ===== Íconos SVG (trazos de 24x24). En el HTML se usan así: <svg class="i" data-i="leaf"></svg> =====
 const ICONS={
  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
  dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>',
@@ -27,12 +27,8 @@ const ICONS={
  scale:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 9a5 5 0 0 1 7 0L13 11.5"/>',
  wa:'<path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2l-4.5 1.3Z"/><path d="M9 8.6c.2-.5.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.2.1.4.3.3.6 0 .9-.7 1.7-1.6 1.8-.6.1-1.8-.1-3.4-1.1-1.7-1.1-2.9-2.6-3.3-3.6-.4-.9-.2-1.7.1-2.2Z" fill="currentColor" stroke="none"/>'
 };
-const ic=(n,s='')=>`<svg class="i" ${s} viewBox="0 0 24 24">${ICONS[n]}</svg>`;
-const fill=()=>{
- document.querySelectorAll('svg[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.innerHTML=ICONS[s.dataset.i];s.removeAttribute('data-i')});
- document.querySelectorAll('svg.wa-i').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.innerHTML=ICONS.wa;s.classList.remove('wa-i')});
+const ic=(n,s='')=>{
+ if(!ICONS[n])throw new Error('No existe el ícono '+n);
+ return `<svg class="i" aria-hidden="true" ${s} viewBox="0 0 24 24">${ICONS[n]}</svg>`;
 };
-
-// ===== Utilidades compartidas =====
-const waUrl=msg=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+module.exports={ICONS,ic};

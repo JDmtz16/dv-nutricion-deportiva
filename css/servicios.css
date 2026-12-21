@@ -9,6 +9,7 @@
 .serv .card img{width:150px;height:150px;object-fit:cover;border-radius:18px}
 .serv .more{font-size:14px;color:var(--ink);background:var(--soft);border-radius:12px;padding:10px 12px;display:none}
 .serv .card.open .more{display:block}
+.serv .card:target{outline:3px solid #7fb069}
 @media(max-width:760px){.serv{grid-template-columns:1fr}}
 @media(max-width:420px){.serv .card{grid-template-columns:1fr}.serv .card img{width:100%;height:170px;order:-1}}
 

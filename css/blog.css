@@ -12,9 +12,15 @@
 .post time{font-size:13px;color:var(--muted)}
 .post .tag{font-size:12px}
 .empty{text-align:center;color:var(--muted);padding:30px}
-.art{max-width:760px;margin:0 auto;display:none}
-.art.on{display:grid;gap:18px}
-.art img{width:100%;height:260px;object-fit:cover;border-radius:var(--r)}
+.post h3 a{text-decoration:none}
+.art{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.art h1{font-size:clamp(28px,3.6vw,40px);color:var(--dark)}
+.art .firma{font-size:14px;color:var(--muted)}
+.art .aviso{font-size:14px;color:var(--muted)}
+.art h2{font-size:22px}
+.art .rel{margin:0;padding-left:20px}
+.art .rel a,.art .firma a{color:var(--acc);font-weight:600}
+.art>img{width:100%;height:260px;object-fit:cover;border-radius:var(--r)}
 .art .body{display:grid;gap:14px;font-size:17px}
 .art .body ul{margin:0;padding-left:20px;display:grid;gap:6px}
 @media(max-width:560px){.post{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px}.post img{width:96px;height:96px}}

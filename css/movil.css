@@ -1,0 +1,8 @@
+/* ===== Ajustes para celular (se cargan al final) ===== */
+/* En celular: texto más grande y enlaces fáciles de tocar */
+@media(max-width:940px){
+ .grid4 .card p,.serv .card p,.serv .card.wide p,.serv .more,.post p,.pillars p,.steps p,.cta-band p,.fgrid p,.info b,.info span{font-size:16px}
+ .fgrid ul{font-size:16px;gap:0}.fgrid ul li{padding-block:4px}
+ .fgrid ul li:has(>a){padding:0}
+ .fgrid ul a,.legal a,.link{display:inline-flex;align-items:center;min-height:44px}
+}
