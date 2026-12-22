@@ -1,21 +1,22 @@
-<!-- Sección contacto: se carga dentro de <section data-view="contacto"> en index.html -->
+<!-- Página /contacto: build.js la coloca dentro de plantilla.html -->
  <div class="wrap pad">
-  <div class="head"><span class="pill">Contacto</span><h2>Hablemos</h2><p>Estoy aquí para ayudarte a alcanzar tus objetivos. Escríbeme o agenda tu consulta.</p></div>
+  <div class="head"><span class="pill">Contacto</span><h1>Hablemos</h1><p>Estoy aquí para ayudarte a alcanzar tus objetivos. Escríbeme o agenda tu consulta.</p></div>
   <div class="contact">
    <div class="info">
-    <a class="card wa" href="#" data-msg="Hola, me gustaría más información." style="text-decoration:none"><span class="ico"><svg class="i wa-i"></svg></span><div><b>WhatsApp</b><span id="waTxt"></span></div></a>
+    <a class="card wa" href="#" data-msg="Hola, me gustaría más información." style="text-decoration:none"><span class="ico"><svg class="i wa-i"></svg></span><div><b>WhatsApp</b><span>{{whatsappTxt}}</span></div></a>
     <a class="card" href="https://www.instagram.com/daniel.velasco97" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico"><svg class="i" data-i="insta"></svg></span><div><b>Instagram</b><span>@daniel.velasco97</span></div></a>
-    <div class="card"><span class="ico"><svg class="i" data-i="mail"></svg></span><div><b>Correo</b><span id="mailTxt"></span></div></div>
-    <div class="card"><span class="ico"><svg class="i" data-i="pin"></svg></span><div><b>Ubicación</b><span>Ciudad de México, México</span></div></div>
+    <div class="card"><span class="ico"><svg class="i" data-i="mail"></svg></span><div><b>Correo</b><span>{{correo}}</span></div></div>
+    <div class="card"><span class="ico"><svg class="i" data-i="pin"></svg></span><div><b>Ubicación</b><span>{{ciudad}}</span></div></div>
     <div class="card"><span class="ico"><svg class="i" data-i="clock"></svg></span><div><b>Horarios</b><span>Lunes a viernes: 7:00 am – 8:00 pm<br>Sábados: 8:00 am – 2:00 pm</span></div></div>
    </div>
-   <form class="card" id="form" novalidate>
+   <form class="card" id="form" data-wa="{{whatsapp}}" novalidate>
     <label for="f-nombre">Nombre<input id="f-nombre" name="nombre" required autocomplete="name"></label>
     <div class="two">
      <label for="f-correo">Correo electrónico<input id="f-correo" name="correo" type="email" required autocomplete="email"></label>
      <label for="f-wa">WhatsApp<input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></label>
     </div>
     <label for="f-msg">¿En qué puedo ayudarte?<textarea id="f-msg" name="mensaje" required></textarea></label>
+    <p class="nota">{{nombre}} usará tus datos para responderte y agendar tu consulta. No incluyas información médica aquí. Consulta el <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
     <button class="btn" type="submit"><svg class="i" data-i="send"></svg>Enviar mensaje</button>
     <div class="ok" id="ok" role="status"></div>
    </form>

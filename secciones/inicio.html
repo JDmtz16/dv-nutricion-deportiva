@@ -1,11 +1,12 @@
-<!-- Sección inicio: se carga dentro de <section data-view="inicio"> en index.html -->
+<!-- Página /: build.js la coloca dentro de plantilla.html -->
  <div class="hero-bg">
  <div class="deco"><svg class="i" data-i="leaf"></svg></div>
  <div class="wrap hero">
   <div class="txt">
    <span class="pill">Nutrición que transforma</span>
-   <h1>Alimenta tu cuerpo, <span>potencia tu vida.</span></h1>
-   <p class="lead">Planes de alimentación y entrenamiento personalizados para mejorar tu rendimiento, composición corporal y bienestar.</p>
+   <h1>Nutrición deportiva y entrenamiento <span>a tu medida.</span></h1>
+   <p class="lema">Alimenta tu cuerpo, potencia tu vida.</p>
+   <p class="lead">Soy {{nombre}}, licenciado en Nutrición y entrenador certificado. Te ayudo a rendir más y mejorar tu composición corporal, con consulta presencial o en línea.</p>
    <div class="vals">
     <div><svg class="i" data-i="leaf"></svg>Enfoque<br>personalizado</div>
     <div><svg class="i" data-i="dumbbell"></svg>Rendimiento<br>deportivo</div>
@@ -13,16 +14,17 @@
    </div>
    <div class="acts">
     <a class="btn wa" href="#" data-msg="Hola, me gustaría agendar una consulta."><svg class="i" data-i="cal"></svg>Agenda tu consulta</a>
-    <a class="link" href="#sobre-mi">Conoce más <svg class="i" data-i="chev" style="width:18px;height:18px"></svg></a>
+    <a class="link" href="/sobre-mi">Conoce más <svg class="i" data-i="chev" style="width:18px;height:18px"></svg></a>
    </div>
   </div>
-  <div class="blob"><img src="img/hero.jpg" alt="Bowl de verduras, garbanzos, aguacate y jitomates">
+  <div class="blob">{{img.hero}}
    <div class="chip c1"><span class="ico"><svg class="i" data-i="check"></svg></span><span><b>Plan 100% a tu medida</b>Según tu deporte y objetivo</span></div>
    <div class="chip c2"><span class="ico"><svg class="i wa-i"></svg></span><span><b>Seguimiento cercano</b>Resuelve dudas por WhatsApp</span></div>
   </div>
  </div>
  </div>
  <div class="band">
+  <h2 class="oculto">Por qué trabajar conmigo</h2>
   <div class="wrap pillars">
    <div><span class="ico"><svg class="i" data-i="user"></svg></span><div><h3>Atención personalizada</h3><p>Cada plan se adapta a ti, tus necesidades y objetivos.</p></div></div>
    <div><span class="ico"><svg class="i" data-i="clip"></svg></span><div><h3>Planes basados en evidencia</h3><p>Estrategias nutricionales respaldadas por ciencia.</p></div></div>
@@ -43,14 +45,14 @@
  <div class="sec warm">
   <div class="wrap">
    <div class="head"><span class="pill">Servicios</span><h2>¿Cómo puedo ayudarte?</h2><p>Nutrición y entrenamiento para cada etapa y cada objetivo.</p></div>
-   <div class="teaser" id="teaser"></div>
+   <div class="teaser">{{tarjetasServicios}}</div>
   </div>
  </div>
  <div class="sec">
   <div class="wrap">
    <div class="bigcta">
     <div class="t"><span class="pill">Da el primer paso</span><h2>Empieza hoy tu transformación</h2><p>Agenda tu consulta y construyamos juntos un plan de alimentación que se adapte a tu vida y a tu entrenamiento.</p><a class="btn light wa" href="#" data-msg="Hola, me gustaría agendar una consulta."><svg class="i wa-i"></svg>Agenda tu cita</a></div>
-    <img src="img/blog1.jpg" alt="Persona sosteniendo un bowl de comida saludable">
+    {{img.cta}}
    </div>
   </div>
  </div>
