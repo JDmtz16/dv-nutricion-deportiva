@@ -37,6 +37,8 @@ index.html          Solo redirige la copia de GitHub Pages al sitio de Vercel
 
 Foto real de Daniel, correo, ciudad y domicilio, universidad y número de cédula. Busca `PENDIENTE` en el código para ver dónde va cada uno.
 
+La ubicación y los horarios están ocultos por ahora en `secciones/contacto.html` y en el pie de `plantilla.html`. Busca `OCULTO` para volver a mostrarlos. Al mostrar los horarios del pie, cambia las columnas de `.fgrid` a `1.4fr 1fr 1.2fr 1.2fr` en `css/style.css`.
+
 ## Probar en tu computadora
 
 ```
