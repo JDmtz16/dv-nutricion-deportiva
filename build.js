@@ -65,7 +65,7 @@ const comunes = {
   correo: CONFIG.correo, ciudad: CONFIG.ciudad, anio: new Date().getFullYear(),
   'img.logo': img('logo', 'DV Nutrición Deportiva').replace(' loading="lazy"', ''),
   'img.hero': img('hero', 'Bowl de verduras, garbanzos, aguacate y jitomates', '(max-width:900px) 92vw, 600px', true),
-  'img.retrato': img('retrato', 'Entrenador con los brazos cruzados en un gimnasio', '(max-width:900px) 90vw, 520px', true),
+  'img.retrato': img('retrato', 'Ilustración de un nutriólogo sonriente trabajando en su consultorio', '(max-width:900px) 90vw, 520px', true),
   'img.cta': img('blog1', 'Persona sosteniendo un bowl de comida saludable', '(max-width:900px) 92vw, 540px'),
   tarjetasServicios: SERVICIOS.map(s => `
     <a class="card" href="/servicios#${s.id}">${img(s.img, '', '(max-width:520px) 92vw, 360px')}<div class="b"><h3>${s.t}</h3><span>Ver servicio →</span></div></a>`).join(''),
