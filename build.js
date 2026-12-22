@@ -125,6 +125,7 @@ function pagina(p, contenido, grafo) {
   const cabeza = [
     `<title>${esc(p.titulo)}</title>`,
     `<meta name="description" content="${esc(p.desc)}">`,
+    ...(p.ruta === '/' ? [`<meta name="google-site-verification" content="${CONFIG.googleVerificacion}">`] : []),
     ...(p.oculta ? ['<meta name="robots" content="noindex">'] : [
       `<link rel="canonical" href="${abs(p.ruta)}">`,
       `<meta property="og:type" content="${p.articulo ? 'article' : 'website'}">`,

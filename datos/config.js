@@ -9,6 +9,8 @@ module.exports={
  // PENDIENTE: confirmar la ciudad y el domicilio de consulta
  ciudad:"Ciudad de México, México",
  instagram:"https://www.instagram.com/daniel.velasco97",
+ // Código con el que Google Search Console comprueba que el sitio es tuyo (no lo borres)
+ googleVerificacion:"aN7oZaLS5YIei7moOh7ylG4mpJYZxMJAATtwCiVbNAg",
  // Dirección pública del sitio, sin diagonal al final (cámbiala aquí si compras un dominio)
  url:"https://dv-nutricion-deportiva.vercel.app"
 };
