@@ -103,6 +103,12 @@ const NEGOCIO = {
   '@type': 'Organization', '@id': abs('/#negocio'), name: 'DV Nutrición Deportiva', url: abs('/'),
   logo: abs('/img/icono-192.png'), telephone: '+' + CONFIG.whatsapp, founder: { '@id': PERSONA['@id'] }, sameAs: [CONFIG.instagram],
 };
+// Nombre del sitio que Google muestra arriba del enlace; va solo en el Inicio.
+// alternateName: opciones de respaldo en orden de preferencia (Google pide incluir el dominio).
+const SITIO = {
+  '@type': 'WebSite', '@id': abs('/#sitio'), name: NEGOCIO.name, url: abs('/'), inLanguage: 'es-MX',
+  alternateName: ['DV Nutrición', new URL(CONFIG.url).hostname], publisher: { '@id': NEGOCIO['@id'] },
+};
 const migas = pasos => ({
   '@type': 'BreadcrumbList',
   itemListElement: [['Inicio', '/'], ...pasos].map(([name, ruta], k) => ({ '@type': 'ListItem', position: k + 1, name, item: abs(ruta) })),
@@ -111,7 +117,8 @@ function esquema(p) {
   const pagina = { '@type': p.tipo, '@id': abs(p.ruta) + '#pagina', url: abs(p.ruta), name: p.titulo, description: p.desc, inLanguage: 'es-MX' };
   if (p.tipo === 'ProfilePage') pagina.mainEntity = { '@id': PERSONA['@id'] };
   const g = [pagina, PERSONA, NEGOCIO];
-  if (p.ruta !== '/') g.push(migas([[p.nombre, p.ruta]]));
+  if (p.ruta === '/') g.unshift(SITIO);
+  else g.push(migas([[p.nombre, p.ruta]]));
   if (p.archivo === 'servicios') {
     SERVICIOS.forEach(s => g.push({ '@type': 'Service', name: s.t, description: s.d, url: abs('/servicios#' + s.id), provider: { '@id': NEGOCIO['@id'] } }));
   }
