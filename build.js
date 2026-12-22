@@ -7,7 +7,7 @@ const path = require('path');
 const CONFIG = require('./datos/config');
 const PAGINAS = require('./datos/paginas');
 const SERVICIOS = require('./datos/servicios');
-const ARTICULOS = require('./datos/articulos');
+const { fechas } = require('./datos/fechas');
 const IMAGENES = require('./datos/imagenes');
 const { ic } = require('./datos/iconos');
 
@@ -52,6 +52,13 @@ const completar = t => t
   .replace(/<svg class="i wa-i"><\/svg>/g, () => ic('wa'))
   .replace(/<a [^>]*data-msg="([^"]*)"[^>]*>/g, (a, msg) => a.replace('href="#"', `href="${waUrl(desesc(msg))}"`).replace(/ data-msg="[^"]*"/, ''));
 
+// ===== Artículos con su fecha, del más reciente al más antiguo =====
+const crudos = require('./datos/articulos');
+const FECHAS = fechas(crudos);
+const ARTICULOS = crudos
+  .map(a => ({ ...a, ...FECHAS[a.id], dia: FECHAS[a.id].actualizado || FECHAS[a.id].publicado }))
+  .sort((x, y) => y.dia.localeCompare(x.dia));
+
 // ===== Listas que salen de datos/ =====
 const comunes = {
   nombre: CONFIG.nombre, whatsapp: CONFIG.whatsapp, whatsappTxt: CONFIG.whatsappTxt,
@@ -80,7 +87,7 @@ const comunes = {
     <span class="pill tag">${p.tag}</span>
     <h3><a href="/blog/${p.id}">${p.t}</a></h3>
     <p>${p.e}</p>
-    <div class="meta"><a class="link" href="/blog/${p.id}" aria-label="Leer más: ${esc(p.t)}">Leer más →</a><time datetime="${p.f}">${fecha(p.f)}</time></div>
+    <div class="meta"><a class="link" href="/blog/${p.id}" aria-label="Leer más: ${esc(p.t)}">Leer más →</a><time datetime="${p.dia}">${fecha(p.dia)}</time></div>
    </div>
   </div>`).join(''),
 };
@@ -156,15 +163,16 @@ const plantillaArticulo = sinHtml(leer('secciones/articulo.html'));
 for (const a of ARTICULOS) {
   const ruta = '/blog/' + a.id, serv = buscar(SERVICIOS, a.serv);
   const contenido = poner(plantillaArticulo, {
-    ...comunes, titulo: a.t, etiqueta: a.tag, fecha: fecha(a.f), fechaISO: a.f,
+    ...comunes, titulo: a.t, etiqueta: a.tag, fecha: (a.actualizado ? 'Actualizado el ' : '') + fecha(a.dia), fechaISO: a.dia,
     foto: img(a.img, '', '(max-width:800px) 92vw, 760px', true),
     cuerpo: a.c.map(x => x.startsWith('<ul') ? x : `<p>${x}</p>`).join(''),
     relacionados: a.rel.map(id => buscar(ARTICULOS, id)).map(r => `<li><a href="/blog/${r.id}">${r.t}</a></li>`).join(''),
     servId: serv.id, servNombre: serv.t.toLowerCase(),
   });
-  // PENDIENTE: agregar datePublished cuando se confirmen las fechas reales de los artículos
+  // A los buscadores solo se les dan fechas registradas por el sitio, no las escritas a mano en "f"
+  const fechasSchema = { ...(a.f ? {} : { datePublished: a.publicado }), ...(a.actualizado ? { dateModified: a.actualizado } : {}) };
   pagina({ ruta, menu: 'blog', articulo: true, titulo: `${a.t} | DV`, desc: a.e, og: `/img/${a.img}.webp` }, contenido, [
-    { '@type': 'BlogPosting', headline: a.t, description: a.e, image: abs(`/img/${a.img}.webp`), url: abs(ruta), mainEntityOfPage: abs(ruta), inLanguage: 'es-MX', author: { '@id': PERSONA['@id'] }, publisher: { '@id': NEGOCIO['@id'] } },
+    { '@type': 'BlogPosting', headline: a.t, description: a.e, image: abs(`/img/${a.img}.webp`), url: abs(ruta), mainEntityOfPage: abs(ruta), inLanguage: 'es-MX', ...fechasSchema, author: { '@id': PERSONA['@id'] }, publisher: { '@id': NEGOCIO['@id'] } },
     PERSONA, NEGOCIO, migas([['Blog', '/blog'], [a.t, ruta]]),
   ]);
 }

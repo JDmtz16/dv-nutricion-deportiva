@@ -1,5 +1,6 @@
 // ===== Artículos del blog. Cada uno genera su página en /blog/<id> =====
-// id: dirección, t: título, e: resumen, f: fecha (año-mes-día), img: foto en img/, tag: etiqueta,
+// id: dirección, t: título, e: resumen, f: fecha inicial (opcional; sin ella se usa el día en que se agrega), img: foto en img/, tag: etiqueta,
+// La fecha se actualiza sola al cambiar título, resumen o texto (ver fechas.js)
 // serv: id del servicio relacionado, rel: ids de dos artículos relacionados, c: párrafos
 module.exports=[
  {id:'habitos-rendimiento-deportivo',serv:'entrenamiento-personalizado',rel:['que-comer-antes-y-despues-de-entrenar','constancia-plan-de-alimentacion'],t:'5 hábitos que mejoran tu rendimiento deportivo',e:'Pequeños cambios que pueden marcar una gran diferencia en tu desempeño.',f:'2026-11-20',img:'blog1',tag:'Rendimiento',

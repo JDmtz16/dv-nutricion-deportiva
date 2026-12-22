@@ -11,6 +11,7 @@ datos/
   paginas.js        Título y descripción de cada página para Google
   servicios.js      Tarjetas de servicios
   articulos.js      Artículos del blog
+  fechas.js / .json Fecha de cada artículo (automática, no editar el .json)
   imagenes.js       Medidas de cada foto
   iconos.js         Íconos SVG
 plantilla.html      <head>, header y footer comunes
@@ -27,6 +28,8 @@ index.html          Solo redirige la copia de GitHub Pages al sitio de Vercel
 ## Tareas comunes
 
 - **Agregar un artículo:** copia un bloque en `datos/articulos.js` y cambia sus datos. Su página, la lista del blog y el sitemap se actualizan solos.
+- **Editar un artículo:** cambia su texto en `datos/articulos.js`. Se marcará como «Actualizado el…» y subirá al inicio del blog.
+- **Guardar las fechas:** después de agregar o editar un artículo, ejecuta `node build.js` e incluye `datos/fechas.json` en el commit. Si no lo haces, el sitio mostrará el día de la última publicación hasta que lo guardes.
 - **Cambiar una foto:** guárdala en `img/` con el mismo nombre y medidas. Si tiene versión chica (`hero-640.webp`), cámbiala también.
 - **Usar un dominio propio:** cambia `url` en `datos/config.js` y las direcciones de `index.html`.
 
