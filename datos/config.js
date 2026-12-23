@@ -4,7 +4,7 @@ module.exports={
  // whatsapp: formato internacional sin "+"
  whatsapp:"527717755364",
  whatsappTxt:"+52 771 775 5364",
- // PENDIENTE: confirmar que el correo funcione
+ // PENDIENTE: poner un correo real. Este no funciona (el dominio no está registrado) y por eso está oculto en el sitio
  correo:"hola@dvnutriciondeportiva.com",
  // PENDIENTE: confirmar la ciudad y el domicilio de consulta
  ciudad:"Ciudad de México, México",
